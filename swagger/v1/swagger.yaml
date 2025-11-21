@@ -1,0 +1,209 @@
+---
+openapi: 3.0.1
+info:
+  title: Book Library API
+  version: v1
+  description: API for searching and managing books using Open Library
+  contact:
+    name: API Support
+paths:
+  "/api/v1/books/search":
+    post:
+      summary: Search for a book by ISBN
+      tags:
+      - Books
+      parameters: []
+      responses:
+        '200':
+          description: book found
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                  data:
+                    type: object
+                    properties:
+                      isbn:
+                        type: string
+                      title:
+                        type: string
+                      publication_year:
+                        type: integer
+                        nullable: true
+                      number_of_pages:
+                        type: integer
+                        nullable: true
+                      raw_data:
+                        type: object
+        '404':
+          description: book not found
+        '422':
+          description: invalid ISBN
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                isbn:
+                  type: string
+                  example: '9780451524935'
+              required:
+              - isbn
+  "/api/v1/books":
+    get:
+      summary: List all saved books
+      tags:
+      - Books
+      responses:
+        '200':
+          description: books listed
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: object
+                  properties:
+                    id:
+                      type: integer
+                    isbn:
+                      type: string
+                    title:
+                      type: string
+                    publication_year:
+                      type: integer
+                      nullable: true
+                    number_of_pages:
+                      type: integer
+                      nullable: true
+                    created_at:
+                      type: string
+                      format: date-time
+                    updated_at:
+                      type: string
+                      format: date-time
+    post:
+      summary: Save a book to library
+      tags:
+      - Books
+      parameters: []
+      responses:
+        '201':
+          description: book created
+        '404':
+          description: book not found in API
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                isbn:
+                  type: string
+                  example: '9780451524935'
+              required:
+              - isbn
+  "/api/v1/books/{id}":
+    parameters:
+    - name: id
+      in: path
+      required: true
+      schema:
+        type: integer
+    get:
+      summary: Get a specific book
+      tags:
+      - Books
+      responses:
+        '200':
+          description: book found
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  id:
+                    type: integer
+                  isbn:
+                    type: string
+                  title:
+                    type: string
+                  publication_year:
+                    type: integer
+                    nullable: true
+                  number_of_pages:
+                    type: integer
+                    nullable: true
+                  created_at:
+                    type: string
+                    format: date-time
+                  updated_at:
+                    type: string
+                    format: date-time
+        '404':
+          description: book not found
+    delete:
+      summary: Delete a book
+      tags:
+      - Books
+      responses:
+        '200':
+          description: book deleted
+        '404':
+          description: book not found
+servers:
+- url: http://localhost:3000
+  description: Development server
+components:
+  schemas:
+    Book:
+      type: object
+      properties:
+        id:
+          type: integer
+        isbn:
+          type: string
+        title:
+          type: string
+        publication_year:
+          type: integer
+          nullable: true
+        number_of_pages:
+          type: integer
+          nullable: true
+        created_at:
+          type: string
+          format: date-time
+        updated_at:
+          type: string
+          format: date-time
+      required:
+      - id
+      - isbn
+      - title
+    BookSearch:
+      type: object
+      properties:
+        isbn:
+          type: string
+        title:
+          type: string
+        publication_year:
+          type: integer
+          nullable: true
+        number_of_pages:
+          type: integer
+          nullable: true
+        raw_data:
+          type: object
+    Error:
+      type: object
+      properties:
+        error:
+          type: string
+        message:
+          type: string

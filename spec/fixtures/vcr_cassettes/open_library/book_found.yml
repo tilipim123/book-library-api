@@ -1,0 +1,25 @@
+---
+http_interactions:
+- request:
+    method: get
+    uri: https://openlibrary.org/isbn/9780980200447.json
+    body:
+      encoding: US-ASCII
+      string: ''
+    headers:
+      User-Agent:
+      - Faraday v2.14.0
+  response:
+    status:
+      code: 200
+      message: OK
+    headers:
+      Content-Type:
+      - application/json
+    body:
+      encoding: UTF-8
+      string: '{"publishers":["John Hunt Publishing"],"title":"Slow reading","number_of_pages":80,"isbn_13":["9780980200447"],"publish_date":"2009","key":"/books/OL22853304M","authors":[{"key":"/authors/OL6548935A"}],"works":[{"key":"/works/OL15367487W"}]}'
+    http_version: 
+  recorded_at: Thu, 21 Nov 2024 12:00:00 GMT
+recorded_with: VCR 6.3.1
+
